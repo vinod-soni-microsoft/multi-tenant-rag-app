@@ -1,0 +1,42 @@
+# ---------- Environment / secrets ----------
+.env
+.env.*
+!.env.example
+backend/.env
+.azure/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# ---------- Node / Frontend ----------
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+.vite/
+frontend/.vite/
+
+# ---------- IDE ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+
+# ---------- Docker ----------
+*.log
+
+# ---------- Misc ----------
+*.bak
+*.tmp

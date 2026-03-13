@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------------------
+# azure.yaml – Azure Developer CLI (azd) project definition
+# ---------------------------------------------------------------------------
+# Deploy with:
+#   azd auth login    (first time – authenticate to Azure)
+#   azd init          (first time – select existing project)
+#   azd up            (provision infra + deploy both services)
+#   azd deploy        (redeploy code only, skip infra)
+#   azd down          (tear down all resources)
+# ---------------------------------------------------------------------------
+
+name: multi-tenant-rag-app
+metadata:
+  template: multi-tenant-rag-app@0.1.0
+
+infra:
+  provider: bicep
+  path: ./infra
+
+hooks:
+  postprovision:
+    windows:
+      shell: pwsh
+      run: ./infra/hooks/postprovision.ps1
+    posix:
+      shell: sh
+      run: ./infra/hooks/postprovision.sh
+  predeploy:
+    windows:
+      shell: pwsh
+      run: ./infra/hooks/predeploy.ps1
+    posix:
+      shell: sh
+      run: ./infra/hooks/predeploy.sh
+
+services:
+  # ── Backend: Python Quart API → Azure Container Apps ──────────────
+  backend:
+    project: ./backend
+    language: python
+    host: containerapp
+    docker:
+      path: ./Dockerfile     # relative to project dir (./backend)
+
+  # ── Frontend: React SPA → Azure Static Web Apps ───────────────────
+  frontend:
+    project: ./frontend
+    language: js
+    host: staticwebapp
+    dist: dist               # Vite build output folder
+    build:
+      steps:
+        - run: npm install
+        - run: npm run build
